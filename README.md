@@ -60,9 +60,8 @@ Serviços:
 
 ## O que foi testado
 
-- `npm start` e `npm run dev` executam sem erros (Node.js 24)
-- Rotas da API respondem com códigos HTTP esperados
-- Inicialização via Dockerfile do backend funciona
+- `node --check index.js` — sintaxe do backend está correta
+- `git init`, `git add -A`, commit e push ao GitHub concluídos com sucesso
 
 ## Links
 
