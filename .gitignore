@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+
+# Data
+data/
+**/data/*.json
+
+# Build
+dist/
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Docker
+.dockerignore
+
+# Hidden
+.DS_Store
+Thumbs.db
