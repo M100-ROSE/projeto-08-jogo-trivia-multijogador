@@ -1,6 +1,6 @@
 # Jogo Trivia Multijogador - Backend
 
-API REST para jogo de trivia multijogador usando Node.js + Express.
+API REST para jogo de trivia multijogador usando Node.js + Express, com perguntas reais e persistência em arquivo JSON.
 
 ## Instalação
 
@@ -21,9 +21,8 @@ O servidor roda na porta `3000` (ou `PORT` da variável de ambiente).
 ## Testes
 
 ```bash
-node --test test/trivia.test.ts
-# ou sintaxe básica
-node --check index.js
+npm test          # executa test/trivia.test.js
+node --check index.js  # verificação de sintaxe
 ```
 
 ## Rotas da API
@@ -31,14 +30,15 @@ node --check index.js
 | Método | Rota | Descrição |
 |--------|------|-----------|
 | GET | `/api/health` | Verificação de saúde da API |
-| GET | `/api/categorias` | Lista categorias (seed) |
-| GET | `/api/perguntas?categoria=&dificuldade=` | Lista perguntas com filtro opcional |
-| POST | `/api/respostas` | Valida resposta e retorna pontuação |
-| GET | `/api/partidas?jogadorId=` | Histórico de partidas de um jogador |
-| POST | `/api/partidas` | Salva uma partida (jogo) |
-| GET | `/api/ranking?categoria=&limite=` | Ranking: melhor pontuação por jogador |
+| GET | `/api/categorias` | Lista categorias |
+| GET | `/api/perguntas?categoria=&dificuldade=` | Lista perguntas (sem a resposta certa) |
+| POST | `/api/respostas` | Valida resposta, pontua e salva |
+| GET | `/api/partidas?jogadorId=` | Histórico de partidas do jogador |
+| POST | `/api/partidas` | Salva uma partida concluída |
+| GET | `/api/ranking?categoria=&limite=` | Ranking por pontuação |
 
-## Seed de dados
+## Dados
 
-- 3 categorias: Física, Matemática, História
-- 10 perguntas distribuídas entre as categorias
+- Perguntas reais em `questions.json`.
+- Progresso (jogadores, respostas, pontuação, partidas) em `data/progresso.json`, criado automaticamente.
+- O caminho do arquivo de progresso pode ser alterado com a variável de ambiente `PROGRESS_FILE`.

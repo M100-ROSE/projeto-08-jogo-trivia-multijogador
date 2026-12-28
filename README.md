@@ -1,21 +1,29 @@
 # Projeto 08 — Jogo Trivia Multijogador
 
-API REST para jogo de perguntas e respostas multijogador com ranking, partidas e categorias, desenvolvida com Node.js + Express.
+Jogo de perguntas e respostas (trivia) com ranking, categorias e histórico de partidas. Backend em Node.js + Express com persistência em arquivo JSON e frontend em HTML/CSS/JS puro.
 
 ## Stack
 
 - Backend: Node.js, Express, CORS (porta 3000)
-- Frontend: HTML/CSS/JS (porta 3001 / 8080) — pendente de criação
+- Frontend: HTML/CSS/JS estático (porta 3001)
+- Dados: arquivos JSON (`backend/questions.json` e `backend/data/progresso.json`)
 
 ## Estrutura de pastas
 
 ```
 projeto-08-jogo-trivia-multijogador/
-├── backend/           # API Node + Express (porta 3000)
-├── frontend/          # Front-end (HTML/CSS/JS) — vazio, será criado em seguida
+├── backend/
+│   ├── index.js            # API Express
+│   ├── questions.json      # perguntas reais (Física, Matemática, História)
+│   ├── data/               # progresso.json criado em tempo de execução (ignorado no git)
+│   └── test/trivia.test.js # testes da API
+├── frontend/
+│   ├── index.html
+│   ├── src/app.js
+│   ├── src/styles.css
+│   └── Dockerfile
 ├── README.md
-├── docker-compose.yml
-└── .gitignore
+└── docker-compose.yml
 ```
 
 ## Como rodar o backend
@@ -26,21 +34,51 @@ npm install
 npm start          # porta 3000 (ou PORT da variável de ambiente)
 ```
 
-Endpoints principais:
-- `GET /api/health` — status da API
-- `GET /api/categorias` — lista de categorias
-- `GET /api/perguntas?categoria=&dificuldade=` — lista de perguntas
-- `POST /api/respostas` — valida resposta e retorna pontuação
-- `GET /api/ranking?categoria=&limite=` — ranking por pontuação
-
 ## Como rodar o frontend
 
-O frontend está vazio no momento. Será criado posteriormente. Para fallback estático:
+Com o backend rodando, em outro terminal:
 
 ```bash
 cd frontend
 python -m http.server 3001
 ```
+
+Acesse: http://localhost:3001
+
+O frontend chama a API em `http://localhost:3000` (ou no hostname atual, porta 3000).
+
+## Funcionalidades do frontend
+
+- Digitar o nome do jogador
+- Escolher a categoria (Física, Matemática ou História)
+- Responder às perguntas e ver se acertou/errou (com a resposta correta)
+- Ver a pontuação final e salvar a partida
+- Ver o ranking geral ou filtrado por categoria
+
+## Endpoints principais
+
+- `GET /api/health` — status da API
+- `GET /api/categorias` — lista de categorias
+- `GET /api/perguntas?categoria=&dificuldade=` — perguntas filtradas (sem o gabarito)
+- `POST /api/respostas` — valida resposta, pontua e persiste
+- `GET /api/ranking?categoria=&limite=` — ranking por pontuação
+- `GET /api/partidas?jogadorId=` — histórico de partidas do jogador
+- `POST /api/partidas` — salva uma partida concluída
+
+## Persistência
+
+- Perguntas: `backend/questions.json`
+- Jogadores, respostas, pontuações e partidas: `backend/data/progresso.json`
+  (criado automaticamente; caminho pode ser alterado com a variável `PROGRESS_FILE`)
+
+## Testes
+
+```bash
+cd backend
+npm test
+```
+
+Testes usam um arquivo temporário e não alteram os dados reais.
 
 ## Via Docker
 
@@ -49,24 +87,18 @@ docker compose up --build
 ```
 
 Serviços:
-- `backend` — porta 3000 (mapped to 3000)
-- `frontend` — porta 3001 (mapped to 3001)
+- `backend` — porta 3000
+- `frontend` — porta 3001
 
 ## Variáveis de ambiente
 
 | Variável | Padrão | Descrição |
 |----------|--------|-----------|
 | `PORT` | `3000` | Porta do backend |
+| `PROGRESS_FILE` | `backend/data/progresso.json` | Arquivo de persistência do progresso |
 
-## O que foi testado
+## Limitações conhecidas
 
-- `node --check index.js` — sintaxe do backend está correta
-- `git init`, `git add -A`, commit e push ao GitHub concluídos com sucesso
-
-## Links
-
-- README do backend: `backend/README.md`
-
-## Post-commit hook
-
-Configurado para fazer `git push origin HEAD` automaticamente após cada commit.
+- Cada categoria tem 6 perguntas (fácil, média e difícil).
+- O "multijogador" é assíncrono via ranking compartilhado, sem salas em tempo real.
+- O pontuador considera 1 ponto por resposta certa.

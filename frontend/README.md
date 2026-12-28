@@ -1,10 +1,18 @@
 # Frontend — Jogo Trivia Multijogador
 
-Este front-end está vazio e será criado em uma etapa posterior. 
+Frontend estático em HTML/CSS/JS que consome a API do backend.
 
-Enquanto não existir o front-end, é servida uma página estática mínima (`index.html`) como placeholder, acessível via Docker na porta 3001.
+## Funcionalidades
 
-## Como rodar (fallback estático)
+- Informar o nome do jogador
+- Escolher a categoria
+- Responder às perguntas com feedback imediato (certa/errada)
+- Ver pontuação final e salvar a partida
+- Ver ranking geral ou filtrado por categoria
+
+## Como rodar
+
+Com o backend rodando na porta 3000:
 
 ```bash
 cd frontend
@@ -13,14 +21,10 @@ python -m http.server 3001
 
 Acesse: http://localhost:3001
 
-## Como rodar via Docker
+## Via Docker
 
 ```bash
 docker compose up --build frontend
 ```
 
-Acesse: http://localhost:3001
-
-## Backend
-
-O backend Node.js + Express roda na porta 3000 e expõe a API REST em `/api/*`.
+O frontend usa a API em `http://localhost:3000` (ou `http://<hostname>:3000`).
