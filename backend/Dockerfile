@@ -6,6 +6,8 @@ COPY package.json .
 RUN npm install
 
 COPY index.js .
+COPY questions.json .
+RUN mkdir -p data
 
 EXPOSE 3000
 

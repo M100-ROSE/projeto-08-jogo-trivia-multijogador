@@ -1,0 +1,146 @@
+[
+  {
+    "id": "fisica-1",
+    "categoria": "Física",
+    "dificuldade": "fácil",
+    "pergunta": "Qual é a unidade de medida da força no Sistema Internacional (SI)?",
+    "opcoes": ["Newton", "Joule", "Watt", "Pascal"],
+    "resposta_certa": "Newton"
+  },
+  {
+    "id": "fisica-2",
+    "categoria": "Física",
+    "dificuldade": "fácil",
+    "pergunta": "Qual é a velocidade da luz no vácuo, aproximadamente?",
+    "opcoes": ["300.000 km/s", "150.000 km/s", "3.000 km/s", "30.000 km/s"],
+    "resposta_certa": "300.000 km/s"
+  },
+  {
+    "id": "fisica-3",
+    "categoria": "Física",
+    "dificuldade": "fácil",
+    "pergunta": "Qual lei afirma que a força resultante é igual à massa vezes a aceleração?",
+    "opcoes": ["Segunda Lei de Newton", "Primeira Lei de Newton", "Terceira Lei de Newton", "Lei de Ohm"],
+    "resposta_certa": "Segunda Lei de Newton"
+  },
+  {
+    "id": "fisica-4",
+    "categoria": "Física",
+    "dificuldade": "média",
+    "pergunta": "Qual é a fórmula da energia cinética?",
+    "opcoes": ["mv²/2", "mgh", "mv", "F·d"],
+    "resposta_certa": "mv²/2"
+  },
+  {
+    "id": "fisica-5",
+    "categoria": "Física",
+    "dificuldade": "média",
+    "pergunta": "Quem formulou a Teoria da Relatividade?",
+    "opcoes": ["Albert Einstein", "Isaac Newton", "Galileu Galilei", "Nikola Tesla"],
+    "resposta_certa": "Albert Einstein"
+  },
+  {
+    "id": "fisica-6",
+    "categoria": "Física",
+    "dificuldade": "difícil",
+    "pergunta": "Qual é a unidade de medida da potência no SI?",
+    "opcoes": ["Watt", "Newton", "Joule", "Coulomb"],
+    "resposta_certa": "Watt"
+  },
+  {
+    "id": "matematica-1",
+    "categoria": "Matemática",
+    "dificuldade": "fácil",
+    "pergunta": "Qual é o resultado de 7 × 8?",
+    "opcoes": ["56", "54", "48", "64"],
+    "resposta_certa": "56"
+  },
+  {
+    "id": "matematica-2",
+    "categoria": "Matemática",
+    "dificuldade": "fácil",
+    "pergunta": "Qual é o valor aproximado de π (pi)?",
+    "opcoes": ["3,14", "2,71", "1,41", "3,41"],
+    "resposta_certa": "3,14"
+  },
+  {
+    "id": "matematica-3",
+    "categoria": "Matemática",
+    "dificuldade": "fácil",
+    "pergunta": "Qual é a raiz quadrada de 81?",
+    "opcoes": ["9", "8", "7", "11"],
+    "resposta_certa": "9"
+  },
+  {
+    "id": "matematica-4",
+    "categoria": "Matemática",
+    "dificuldade": "média",
+    "pergunta": "Qual é o Teorema de Pitágoras?",
+    "opcoes": ["a² + b² = c²", "a + b = c", "a² - b² = c²", "a × b = c"],
+    "resposta_certa": "a² + b² = c²"
+  },
+  {
+    "id": "matematica-5",
+    "categoria": "Matemática",
+    "dificuldade": "média",
+    "pergunta": "Qual é o resultado de 2⁵?",
+    "opcoes": ["32", "25", "10", "16"],
+    "resposta_certa": "32"
+  },
+  {
+    "id": "matematica-6",
+    "categoria": "Matemática",
+    "dificuldade": "difícil",
+    "pergunta": "Qual é o resultado da derivada de x² em relação a x?",
+    "opcoes": ["2x", "x²", "2", "x"],
+    "resposta_certa": "2x"
+  },
+  {
+    "id": "historia-1",
+    "categoria": "História",
+    "dificuldade": "fácil",
+    "pergunta": "Quem foi o primeiro presidente do Brasil?",
+    "opcoes": ["Deodoro da Fonseca", "Getúlio Vargas", "Dom Pedro II", "Juscelino Kubitschek"],
+    "resposta_certa": "Deodoro da Fonseca"
+  },
+  {
+    "id": "historia-2",
+    "categoria": "História",
+    "dificuldade": "fácil",
+    "pergunta": "Em que ano o Brasil proclamou a sua independência?",
+    "opcoes": ["1822", "1889", "1500", "1808"],
+    "resposta_certa": "1822"
+  },
+  {
+    "id": "historia-3",
+    "categoria": "História",
+    "dificuldade": "fácil",
+    "pergunta": "Quem foi o primeiro imperador do Brasil?",
+    "opcoes": ["Dom Pedro I", "Dom Pedro II", "Deodoro da Fonseca", "Dom João VI"],
+    "resposta_certa": "Dom Pedro I"
+  },
+  {
+    "id": "historia-4",
+    "categoria": "História",
+    "dificuldade": "média",
+    "pergunta": "Em que ano foi proclamada a República no Brasil?",
+    "opcoes": ["1889", "1822", "1930", "1964"],
+    "resposta_certa": "1889"
+  },
+  {
+    "id": "historia-5",
+    "categoria": "História",
+    "dificuldade": "média",
+    "pergunta": "Quem escreveu o romance 'Dom Casmurro'?",
+    "opcoes": ["Machado de Assis", "José de Alencar", "Clarice Lispector", "Jorge Amado"],
+    "resposta_certa": "Machado de Assis"
+  },
+  {
+    "id": "historia-6",
+    "categoria": "História",
+    "dificuldade": "difícil",
+    "pergunta": "Qual civilização antiga construiu o Coliseu?",
+    "opcoes": ["Romana", "Grega", "Egípcia", "Maia"],
+    "resposta_certa": "Romana"
+  }
+]
